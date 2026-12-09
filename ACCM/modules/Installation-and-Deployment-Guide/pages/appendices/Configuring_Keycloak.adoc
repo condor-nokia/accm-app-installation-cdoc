@@ -24,10 +24,18 @@ In the *Valid redirect URIs* field, add:
 https://<ALTIPLANO_PUBLIC_IP>/campaign-manager-webapp/*
 ----
 +
+----
+https://<ALTIPLANO_PUBLIC_IP>/nokia-altiplano-accm/*
+----
++
 In the *Valid post logout redirect URIs* field, add:
 +
 ----
 https://<ALTIPLANO_PUBLIC_IP>/campaign-manager-webapp/*
+----
++
+----
+https://<ALTIPLANO_PUBLIC_IP>/nokia-altiplano-accm/*
 ----
 
 5. Save the changes.

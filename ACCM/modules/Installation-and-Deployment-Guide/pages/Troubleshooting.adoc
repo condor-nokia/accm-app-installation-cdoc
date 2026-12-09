@@ -71,7 +71,7 @@ kubectl logs pod_id
 .Example
 [source, bash]
 ----
-kubectl logs pod/altiplano-cm-controller
+kubectl logs pod/nokia-altiplano-accm
 ----
 
 

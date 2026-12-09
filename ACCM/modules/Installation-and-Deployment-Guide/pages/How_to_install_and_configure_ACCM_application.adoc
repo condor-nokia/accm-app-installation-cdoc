@@ -620,29 +620,6 @@ NOTE: For HA deployments using the headless service, change this port to 9092.
 
 |===
 
-==== Custom Certificate Configuration (Custom CA)
-By default, the application expects standard certificates, and the values.yaml file is preconfigured as follows:
-[source,yaml]
-----
-privateCacert:
-  enabled: true
-  secret: altiplano-ca-certificate-secrets
-  files:
-    altiplanoRoot: root_cacert.pem
-    altiplanoIssuer: issuer_cacert.pem
-----
-
-If the target server uses custom certificates (different from the default ones), you must
-modify this section before deployment to point to the correct files. Update the following
-parameters to match your infrastructure:
-
-* *secret:* Replace this with the name of the Kubernetes Secret containing your
-custom certificates.
-* *altiplanoRoot:* Enter the exact name of the key/file containing your Root CA
-certificate within that Secret.
-* *altiplanoIssuer:* Enter the exact name of the key/file containing your Issuer CA
-certificate within that Secret.
-
 ==== Database Configuration
 
 This section allows configuring the image that must be downloaded to install the Database on {main-base-app}’s MariaDB.
@@ -785,10 +762,9 @@ Sample output of the command (it must show the following pods and services in "R
 
 [source, bash]
 ----
-$ kubectl get pods,svc -n nokia | grep cm
-pod/altiplano-cm-campaign-kafka-listener-77b7c75ff8-mdct4           1/1     Running   0             17h
-pod/altiplano-cm-controller-8697b584cc-zm6pw                        1/1     Running   0             17h
-service/altiplano-cm-controller                         ClusterIP   10.103.41.179    <none>        8080/TCP,8443/TCP----
+$ kubectl get pods,svc -n default | grep accm
+pod/nokia-altiplano-accm-5cfbb948fb-qbknz   1/1   Running   0   2d12h
+service/nokia-altiplano-accm   ClusterIP   10.106.176.157   <none>   8181/TCP,8443/TCP
 ----
 === Installation Verification
 
