@@ -489,10 +489,7 @@ This section allows setting specific {app-short-name} configuration used by the 
 
 [IMPORTANT]
 ====
-Complete the variable KEYCLOAK_PORTAL_SECRET since it does not have a default value.
-
-Also take into account the variable IBN_INTENT_FOR_CLUSTER since it refers to the intent type used for the cluster intents and must match
-for correct operation.
+Set IBN_INTENT_FOR_CLUSTER to the intent type used for cluster instances in your deployment. The value must match the intent type configured in the network.
 ====
 
 //In long names or long configuration variables,
