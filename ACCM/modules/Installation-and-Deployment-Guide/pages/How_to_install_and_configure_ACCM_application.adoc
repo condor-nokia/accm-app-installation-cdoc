@@ -21,18 +21,6 @@ dimensioning needed to run {app-short-name} on top of {main-base-app}.
 .. Helm commands
 .. Unix commands
 ====
-
-== Prerequisites
-
-. A database called {accm-dbname}, must be created on {main-base-app}’s MariaDB with the correct credentials. +
-In standard {main-base-app} installations, the {accm-dbname} database and user should already be created.
-If the database or MariaDB user does not exist, refer to the xref:appendices/Configuring_Database.adoc[Configuring Database] section for the required steps.
-
-. The Keycloak needs to be configured in order to support authentication for {app-short-name}. Refer to the xref:appendices/Configuring_Keycloak.adoc[Keycloak configuration] section for the required steps.
-
-. A Helm chart must be downloaded. +
-Refer to the xref:_accm_helm_chart[{app-short-name} Helm chart] section for the required steps.
-
 == {app-short-name} Helm chart
 
 You can download the sample Helm charts from the *Nokia Software repository* or *Software Delivery platform (SWDP)* (requires internet access to your host).
@@ -524,16 +512,10 @@ for correct operation.
 |"kong"
 |String
 
-|KEYCLOAK_PORTAL_&#8203;SECRET
-|ALTIPLANO client secret from keycloak. It must be copied from the keycloak configuration.
-|Yes
-|None
-|String
-
 |ALTIPLANO_BASE_URL
 |{main-base-app}’s Access controller REST API path. (There is no need to change default value except {main-base-app} changes the access controller REST API path)
 |No
-|"/nokia-altiplano-ac"
+|"/<release>-altiplano-ac"
 |String
 
 |ALTIPLANO_&#8203;OPENSEARCH&#8203;_PATH_URL
@@ -560,63 +542,11 @@ for correct operation.
 |"true"
 |String
 
-|ACCM_KEYCLOAK_&#8203;USER
-|Username for Keycloak authentication.
-|Yes
-|"adminuser"
-|String
-
-|ACCM_KEYCLOAK_&#8203;PASSWORD
-|Password for Keycloak authentication.
-|Yes
-|"password"
-|String
-
-|KAFKA_CONSUMER_&#8203;SERVER
-a|
-The Altiplano Kafka service that ACCM uses to consume events.
-
-NOTE: For HA (High Availability) deployments, change this value to altiplano-kafka-headless.
-
-|Yes
-|"altiplano-kafka-0&#8203;-broker-external"
-|String
-
-|KAFKA_CONSUMER_&#8203;PORT
-a|
-The Altiplano Kafka service port used by ACCM to consume events.
-
-NOTE: For HA deployments using the headless service, change this port to 9092.
-
-|Yes
-|9093
-|Unsigned Integer
-
 |KAFKA_CONSUMER_&#8203;TOPIC
 |The topic that ACCM uses to listen to software management state changes. (No need to change unless the Altiplano topic name changes).
 |Yes
-|"nokia-altiplano-ac-&#8203;SOFTWARE_&#8203;MANAGEMENT&#8203;_STATE_CHANGE"
+|"<release>-altiplano-ac-&#8203;SOFTWARE_&#8203;MANAGEMENT&#8203;_STATE_CHANGE"
 |String
-
-|KAFKA_PRODUCER_&#8203;SERVER
-a|
-The Altiplano Kafka service that ACCM uses to produce/send events.
-
-NOTE: For HA (High Availability) deployments, change this value to altiplano-kafka-headless.
-
-|Yes
-|"altiplano-kafka-0-broker-external"
-|String
-
-|KAFKA_PRODUCER_&#8203;PORT
-a|
-The Altiplano Kafka service port used by ACCM to produce events.
-
-NOTE: For HA deployments using the headless service, change this port to 9092.
-
-|Yes
-|9093
-|Unsigned Integer
 
 |===
 
